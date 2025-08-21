@@ -1,16 +1,99 @@
 "use client";
 
 import { useState, useId } from "react";
-import { ChevronDown, ChevronUp, MessageSquare, Play, Github } from "lucide-react";
+import { ChevronDown, ChevronUp, MessageSquare, Send, AlertCircle, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { sendChatMessage, APIError, RateLimitError } from "@/lib/api";
+
+interface ChatMessage {
+  id: string;
+  type: 'user' | 'assistant';
+  content: string;
+  sources?: string[];
+  confidence?: number;
+  timestamp?: string;
+}
 
 export default function ExpandableChatCard() {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [currentQuestion, setCurrentQuestion] = useState<string | null>(null);
+  const [currentResponse, setCurrentResponse] = useState<ChatMessage | null>(null);
+  const [inputMessage, setInputMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const contentId = useId();
 
   const toggleExpanded = () => {
     setIsExpanded(!isExpanded);
   };
+
+  const handleSendMessage = async () => {
+    if (!inputMessage.trim() || isLoading) return;
+
+    const question = inputMessage.trim();
+
+    // Reset previous Q&A and start new question
+    setCurrentQuestion(question);
+    setCurrentResponse(null);
+    setInputMessage("");
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const response = await sendChatMessage(question);
+      
+      const assistantMessage: ChatMessage = {
+        id: Date.now().toString(),
+        type: 'assistant',
+        content: response.response,
+        sources: response.sources,
+        confidence: response.confidence,
+        timestamp: response.timestamp
+      };
+
+      setCurrentResponse(assistantMessage);
+    } catch (err) {
+      console.error('Chat error:', err);
+      let errorMessage = 'Failed to send message. Please try again.';
+      
+      if (err instanceof RateLimitError) {
+        errorMessage = 'Too many requests. Please wait a moment before trying again.';
+      } else if (err instanceof APIError) {
+        errorMessage = err.message;
+      }
+      
+      setError(errorMessage);
+      // Clear the question on error so user can try again
+      setCurrentQuestion(null);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSendMessage();
+    }
+  };
+
+  // Simple markdown parser for basic formatting
+  const parseMarkdown = (text: string) => {
+    if (!text) return text;
+    
+    return text
+      // Bold text: **text** -> <strong>text</strong>
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      // Italic text: *text* -> <em>text</em>
+      .replace(/\*(.*?)\*/g, '<em>$1</em>')
+      // Bullet points: • item -> proper list formatting with margin
+      .replace(/^• (.+)$/gm, '<div style="margin-left: 1rem; margin-bottom: 0.25rem;">• $1</div>')
+      // Numbered lists: 1. item -> proper formatting
+      .replace(/^(\d+)\. (.+)$/gm, '<div style="margin-left: 1rem; margin-bottom: 0.25rem;">$1. $2</div>')
+      // Line breaks
+      .replace(/\n/g, '<br />');
+  };
+
 
   return (
     <div className="w-full max-w-[560px] mx-auto min-w-0">
@@ -112,23 +195,126 @@ export default function ExpandableChatCard() {
                 </ul>
               </div>
 
-              <div className="flex flex-col gap-3 pt-4">
-                <button 
-                  disabled
-                  className="flex items-center justify-center gap-2 bg-accent/20 text-accent/60 px-3 py-2 rounded-lg text-sm font-medium cursor-not-allowed min-w-0"
-                >
-                  <Play size={16} className="flex-shrink-0" />
-                  <span className="truncate">Run Demo</span>
-                  <span className="text-xs opacity-75 hidden sm:inline">(coming soon)</span>
-                </button>
-                <button 
-                  disabled
-                  className="flex items-center justify-center gap-2 border border-border/50 text-muted px-3 py-2 rounded-lg text-sm font-medium cursor-not-allowed min-w-0"
-                >
-                  <Github size={16} className="flex-shrink-0" />
-                  <span className="truncate">View Repository</span>
-                  <span className="text-xs opacity-75 hidden sm:inline">(placeholder)</span>
-                </button>
+              {/* Chat Interface */}
+              <div className="space-y-4">
+                {/* Error Display */}
+                {error && (
+                  <div className="flex items-start gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-lg">
+                    <AlertCircle size={16} className="text-red-500 flex-shrink-0 mt-0.5" />
+                    <div className="text-sm text-red-400">
+                      {error}
+                    </div>
+                  </div>
+                )}
+
+                {/* Q&A Display */}
+                {(currentQuestion || currentResponse || isLoading) && (
+                  <div className="space-y-4">
+                    {/* Question Card */}
+                    {currentQuestion && (
+                      <div className="bg-accent/5 border border-accent/20 rounded-lg p-4">
+                        <div className="flex items-start gap-3">
+                          <div className="text-sm font-medium text-accent bg-accent/10 px-2 py-1 rounded-full flex-shrink-0">
+                            Q
+                          </div>
+                          <div className="text-sm text-foreground leading-relaxed">
+                            {currentQuestion}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {/* Loading State */}
+                    {isLoading && (
+                      <div className="bg-background/50 border border-border rounded-lg p-4">
+                        <div className="flex items-start gap-3">
+                          <div className="text-sm font-medium text-muted bg-background/80 px-2 py-1 rounded-full flex-shrink-0">
+                            A
+                          </div>
+                          <div className="flex items-center gap-2 text-muted text-sm">
+                            <div className="flex gap-1">
+                              <div className="w-1.5 h-1.5 bg-current rounded-full animate-pulse"></div>
+                              <div className="w-1.5 h-1.5 bg-current rounded-full animate-pulse" style={{animationDelay: '0.2s'}}></div>
+                              <div className="w-1.5 h-1.5 bg-current rounded-full animate-pulse" style={{animationDelay: '0.4s'}}></div>
+                            </div>
+                            <span>Thinking...</span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {/* Answer Card */}
+                    {currentResponse && !isLoading && (
+                      <div className="bg-background/80 border border-border rounded-lg p-4">
+                        <div className="flex items-start gap-3">
+                          <div className="text-sm font-medium text-foreground bg-accent/10 px-2 py-1 rounded-full flex-shrink-0">
+                            A
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div 
+                              className="text-sm text-foreground leading-relaxed mb-3"
+                              dangerouslySetInnerHTML={{ __html: parseMarkdown(currentResponse.content) }}
+                            />
+                            
+                            {/* Sources */}
+                            {currentResponse.sources && currentResponse.sources.length > 0 ? (
+                              <div className="mt-3 pt-3 border-t border-border/50">
+                                <div className="text-xs text-muted mb-2">Sources:</div>
+                                <div className="flex flex-wrap gap-2">
+                                  {currentResponse.sources.map((source, index) => (
+                                    <div 
+                                      key={index}
+                                      className="flex items-center gap-1.5 px-3 py-1.5 bg-accent/10 text-accent text-xs rounded-lg border border-accent/20"
+                                    >
+                                      <div className="w-1.5 h-1.5 bg-accent rounded-full"></div>
+                                      <span className="font-medium">{source}</span>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            ) : null}
+                            
+                            {/* Confidence */}
+                            {currentResponse.confidence && currentResponse.confidence >= 0.4 ? (
+                              <div className="text-xs text-muted flex items-center gap-1">
+                                <CheckCircle2 size={12} />
+                                {currentResponse.confidence >= 0.8 ? "High confidence" :
+                                 currentResponse.confidence >= 0.6 ? "Good confidence" : 
+                                 "Moderate confidence"}
+                              </div>
+                            ) : null}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Chat Input */}
+                <div className="space-y-2">
+                  <div className="relative">
+                    <textarea
+                      value={inputMessage}
+                      onChange={(e) => setInputMessage(e.target.value)}
+                      onKeyDown={handleKeyDown}
+                      placeholder="Ask a question about FOTA debugging, network issues, or technical troubleshooting..."
+                      className="w-full p-3 pr-12 text-sm bg-background/80 border border-border rounded-lg resize-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card min-h-[80px]"
+                      maxLength={1000}
+                      disabled={isLoading}
+                    />
+                    <button
+                      onClick={handleSendMessage}
+                      disabled={!inputMessage.trim() || isLoading}
+                      className="absolute bottom-3 right-3 p-1.5 bg-accent text-background rounded-md hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    >
+                      <Send size={14} />
+                    </button>
+                  </div>
+                  
+                  <div className="text-xs text-muted text-right">
+                    <span>{inputMessage.length}/1000 characters</span>
+                  </div>
+                </div>
               </div>
 
               <button

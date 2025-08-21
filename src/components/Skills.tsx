@@ -6,7 +6,7 @@ export default function Skills() {
     "Vector Databases",
     "LangChain",
     "GCP",
-    "JavaScript/TypeScript",
+    "JavaScript/ TypeScript",
     "REST APIs",
     "Data Processing",
     "Systems Integration",
