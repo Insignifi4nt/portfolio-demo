@@ -235,17 +235,19 @@ backend/.env.example         # Backend environment template
 ## RAG System Features
 
 ### Frontend Features
-- **Interactive Chat Interface**: Real-time communication with RAG backend
+- **Single-Turn Q&A Interface**: Clean Q&A format that resets with each question (no false conversation history)
+- **Markdown Response Rendering**: Supports **bold**, *italic*, bullet points, and numbered lists
 - **Loading States**: Visual feedback during API calls (~500-1000ms response time)
 - **Error Handling**: User-friendly messages for network issues, rate limits, validation errors
-- **Source References**: Clickable badges showing document sources for answers
-- **Confidence Scores**: AI confidence metrics displayed with responses
+- **Smart Source Display**: User-friendly document references ("FOTA Troubleshooting Guide" vs "file:chunk0")
+- **Intelligent Confidence**: Only shows confidence when meaningful (≥40%), with qualitative labels
 - **Character Limits**: Input validation with 1000 character maximum
 - **Responsive Design**: Mobile-optimized chat interface
 
 ### Backend Features
 - **Vector Search**: ChromaDB-powered similarity search across 31 document chunks
-- **Smart Routing**: Pattern-matching for common FOTA debugging scenarios
+- **Enhanced LLM Prompting**: Enforces concise responses (2-3 paragraphs max) with simple markdown output
+- **Technical Source References**: Provides precise document chunk references (filename:chunkX format)
 - **Rate Limiting**: 10 requests/minute per IP address
 - **CORS Support**: Configured for cross-origin frontend requests
 - **Health Monitoring**: Real-time status endpoints for deployment
