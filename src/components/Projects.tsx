@@ -1,3 +1,5 @@
+import { ExternalLink } from "lucide-react";
+
 export default function Projects() {
   return (
     <div className="container mx-auto px-4">
@@ -33,7 +35,7 @@ export default function Projects() {
             <div>
               <h4 className="font-semibold mb-4 text-accent">Technology Stack</h4>
               <div className="flex flex-wrap gap-2">
-                {["Python", "FastAPI", "FAISS", "LangChain", "PostgreSQL", "Redis"].map((tech) => (
+                {["Python", "FastAPI", "ChromaDB", "LangChain", "Groq API", "Vector Search"].map((tech) => (
                   <span key={tech} className="px-3 py-1 bg-background text-foreground rounded-full text-sm border border-border">
                     {tech}
                   </span>
@@ -43,12 +45,21 @@ export default function Projects() {
           </div>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button disabled className="bg-muted text-muted-foreground px-6 py-3 rounded-lg font-medium cursor-not-allowed">
-              Live Demo (Coming Soon)
-            </button>
-            <button disabled className="border border-muted text-muted px-6 py-3 rounded-lg font-medium cursor-not-allowed">
-              View Repository (Coming Soon)
-            </button>
+            <a 
+              href="#home" 
+              className="bg-accent text-background px-6 py-3 rounded-lg font-medium hover:bg-accent/90 transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            >
+              Try Live Demo
+            </a>
+            <a 
+              href="https://github.com/Insignifi4nt/portfolio-demo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-border px-6 py-3 rounded-lg font-medium hover:bg-card hover:border-accent/50 transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 flex items-center justify-center gap-2"
+            >
+              <span>View Repository</span>
+              <ExternalLink size={16} />
+            </a>
           </div>
         </div>
       </div>
