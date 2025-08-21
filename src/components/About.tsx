@@ -4,10 +4,10 @@ export default function About() {
       <h2 className="text-3xl font-bold mb-8">About</h2>
       <div className="max-w-3xl">
         <p className="text-lg text-muted mb-6">
-          I specialize in building RAG systems that make debugging less painful. My focus is on creating intelligent tools that can understand complex technical logs and provide actionable insights.
+          I'm an engineering student from Bucharest who moves fluidly between technical domains—from CAD/CAM and robotics simulation to building RAG systems and web interfaces. My strength is quickly adapting to new contexts and prototyping end-to-end solutions.
         </p>
         <p className="text-lg text-muted">
-          Currently working on automating FOTA log analysis using vector databases and language models to identify patterns and suggest solutions faster than traditional debugging methods.
+          Currently exploring how retrieval-augmented generation can streamline technical troubleshooting workflows. I prefer building robust, locally-controlled systems that solve real problems without unnecessary complexity.
         </p>
       </div>
     </div>

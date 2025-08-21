@@ -42,15 +42,15 @@ export default function ExpandableChatCard() {
             // Collapsed Content
             <div className="space-y-4">
               <div>
-                <h3 className="text-lg font-semibold mb-2">RAG for FOTA logs</h3>
+                <h3 className="text-lg font-semibold mb-2">Intelligent Debug Assistant</h3>
                 <p className="text-sm text-muted leading-relaxed">
-                  An intelligent chat interface that analyzes firmware update logs and provides 
-                  contextual debugging assistance using retrieval-augmented generation.
+                  A prototype RAG system that processes technical logs and documentation to provide 
+                  contextual troubleshooting insights through natural language queries.
                 </p>
               </div>
               
               <div className="flex flex-wrap gap-2">
-                {["Python", "FastAPI", "FAISS", "LangChain"].map((tech) => (
+                {["Python", "FastAPI", "Vector DB", "LangChain"].map((tech) => (
                   <span 
                     key={tech} 
                     className="px-2 py-1 bg-background/80 text-foreground rounded text-xs border border-border"
@@ -83,24 +83,23 @@ export default function ExpandableChatCard() {
               className="space-y-6 animate-in slide-in-from-top-2 duration-[225ms]"
             >
               <div>
-                <h3 className="text-lg font-semibold mb-3">Interactive RAG Demo</h3>
+                <h3 className="text-lg font-semibold mb-3">Live RAG System</h3>
                 <p className="text-sm text-muted leading-relaxed mb-4">
-                  This demo will showcase how the RAG system processes FOTA debugging logs, 
-                  extracts relevant context, and provides intelligent troubleshooting suggestions 
-                  through a conversational interface.
+                  A working demonstration of how retrieval-augmented generation can accelerate 
+                  technical troubleshooting by combining document search with contextual AI responses.
                 </p>
               </div>
 
               <div>
-                <h4 className="font-medium mb-3 text-foreground">What it will do:</h4>
+                <h4 className="font-medium mb-3 text-foreground">System capabilities:</h4>
                 <ul className="space-y-2 text-sm text-muted">
                   <li className="flex items-start gap-3">
                     <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>
-                    <span>Parse and analyze uploaded FOTA log files</span>
+                    <span>Process technical documentation and troubleshooting guides</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>
-                    <span>Search through historical failure patterns using vector similarity</span>
+                    <span>Search knowledge base using semantic vector similarity</span>
                   </li>
                   <li className="flex items-start gap-3">
                     <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>

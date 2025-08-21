@@ -22,8 +22,8 @@ export default function Contact() {
       <h2 className="text-3xl font-bold mb-12 text-center">Get In Touch</h2>
       <div className="max-w-2xl mx-auto text-center">
         <p className="text-lg text-muted mb-12">
-          Interested in discussing RAG systems, debugging automation, or potential collaborations? 
-          I&apos;d love to hear from you.
+          Open to discussing technical challenges, prototyping opportunities, or just connecting with fellow builders. 
+          I adapt quickly to new contexts and enjoy collaborative problem-solving.
         </p>
         
         <div className="grid sm:grid-cols-3 gap-6">

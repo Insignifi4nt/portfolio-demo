@@ -8,16 +8,16 @@ export default function Hero() {
           {/* Left Column - Text Content */}
           <div className="order-2 lg:order-1">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-              Cristian — Python + RAG for Debugging
+              Cristian — Systems Engineer & AI Student
             </h1>
             <p className="text-lg text-muted mb-8 leading-relaxed">
-              Building intelligent systems that understand and debug FOTA logs automatically 
-              using retrieval-augmented generation.
+              Engineering student who adapts quickly across technical domains. Currently building RAG systems 
+              for intelligent debugging workflows, bridging AI with practical troubleshooting.
             </p>
             
             {/* Skill chips */}
             <div className="flex flex-wrap gap-2 mb-8">
-              {["Python", "FastAPI", "RAG", "FAISS", "LangChain", "GCP"].map((skill) => (
+              {["Python", "FastAPI", "RAG Systems", "Vector DBs", "LangChain", "Cloud AI"].map((skill) => (
                 <span 
                   key={skill} 
                   className="px-3 py-1.5 bg-card text-foreground rounded-full text-sm font-medium border border-border hover:border-accent/50 transition-colors"

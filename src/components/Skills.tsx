@@ -3,15 +3,15 @@ export default function Skills() {
     "Python",
     "FastAPI", 
     "RAG Systems",
-    "FAISS",
-    "LangChain",
     "Vector Databases",
+    "LangChain",
     "GCP",
-    "Docker",
-    "PostgreSQL",
-    "Redis",
-    "OpenAI API",
-    "Embedding Models"
+    "JavaScript/TypeScript",
+    "REST APIs",
+    "Data Processing",
+    "Systems Integration",
+    "Raspberry Pi",
+    "Linux/WSL2"
   ];
 
   return (
