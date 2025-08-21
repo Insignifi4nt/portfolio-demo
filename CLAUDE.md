@@ -33,7 +33,7 @@ uv run uvicorn main:app --host 0.0.0.0 --port 8002 --reload
 uv run python load_documents.py
 
 # Check backend health
-curl http://localhost:8002/api/health
+curl http://localhost:8002/rag-demo/api/health
 ```
 
 Backend development server runs at: http://localhost:8002
@@ -47,9 +47,38 @@ cd backend && uv run uvicorn main:app --host 0.0.0.0 --port 8002 --reload
 npm run dev
 
 # Test integration
-curl -X POST "http://localhost:8002/api/chat" \
+curl -X POST "http://localhost:8002/rag-demo/api/chat" \
   -H "Content-Type: application/json" \
   -d '{"message": "How do I debug FOTA network errors?"}'
+
+# With Caddy reverse proxy (after setup):
+curl -X POST "https://pi5.tail6dadaa.ts.net/rag-demo/api/chat" \
+  -H "Content-Type: application/json" \
+  -d '{"message": "How do I debug FOTA network errors?"}'
+```
+
+### Production Deployment (Caddy + Tailscale)
+```bash
+# Start Caddy reverse proxy (configured in /etc/caddy/Caddyfile)
+sudo systemctl start caddy
+
+# Start Tailscale Funnel to expose Caddy publicly
+tailscale funnel --bg 8080
+
+# Check funnel status
+tailscale funnel status
+
+# Production URLs:
+# - Main app: https://pi5.tail6dadaa.ts.net/
+# - RAG API: https://pi5.tail6dadaa.ts.net/rag-demo/api/*
+```
+
+**Architecture Overview:**
+- **Frontend**: Deployed on GitHub Pages (static hosting)
+- **Backend**: Runs on Raspberry Pi (localhost:8002)  
+- **Reverse Proxy**: Caddy routes paths (/rag-demo/* → backend, /* → main app)
+- **Public Access**: Tailscale Funnel exposes Caddy (localhost:8080) via HTTPS
+- **API Integration**: Frontend calls Pi backend through secure Tailscale tunnel
 ```
 
 ## Project Architecture

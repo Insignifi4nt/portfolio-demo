@@ -19,7 +19,7 @@ export interface ErrorResponse {
 }
 
 // API client configuration
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8001';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://pi5.tail6dadaa.ts.net/rag-demo';
 
 class APIError extends Error {
   constructor(

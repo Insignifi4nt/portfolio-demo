@@ -23,7 +23,7 @@ export default function Contact() {
       <div className="max-w-2xl mx-auto text-center">
         <p className="text-lg text-muted mb-12">
           Interested in discussing RAG systems, debugging automation, or potential collaborations? 
-          I'd love to hear from you.
+          I&apos;d love to hear from you.
         </p>
         
         <div className="grid sm:grid-cols-3 gap-6">

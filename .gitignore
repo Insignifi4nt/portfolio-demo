@@ -64,6 +64,4 @@ wheels/
 MANIFEST
 
 # backend
-backend/vector_db/
-backend/.env
-backend/.env.local
+backend/

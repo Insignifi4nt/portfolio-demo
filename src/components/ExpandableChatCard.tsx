@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 
 export default function ExpandableChatCard() {
   const [isExpanded, setIsExpanded] = useState(false);
-  const cardId = useId();
   const contentId = useId();
 
   const toggleExpanded = () => {
