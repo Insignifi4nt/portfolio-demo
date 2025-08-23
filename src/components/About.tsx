@@ -1,4 +1,5 @@
 import Image from "next/image";
+import profilePic from "../../public/images/profile.jpg";
 
 export default function About() {
   return (
@@ -7,15 +8,15 @@ export default function About() {
       <div className="md:grid md:grid-cols-2 md:items-start gap-8">
         <div className="max-w-2xl md:pr-8">
           <p className="text-lg text-muted mb-6">
-            I completed a Bachelor’s in Industrial Engineering and Robotics, and I&#39;m starting a master&#39;s soon so... I&#39;m a student again. I&#39;m based in Bucharest and I enjoy building end-to-end prototypes across CAD/CAM, robotics simulation, RAG systems, and web interfaces.
+            Completed a Bachelor’s in Industrial Engineering and Robotics and starting a master’s... soon back to being a student! Based in Bucharest, focused on end-to-end prototypes across CAD/CAM, robotics simulation, RAG systems, and web interfaces.
           </p>
           <p className="text-lg text-muted">
-            Right now I&#39;m exploring how retrieval-augmented generation can streamline technical troubleshooting and documentation. I prefer robust, locally controlled systems that solve real problems without unnecessary complexity.
+            Right now I’m exploring how retrieval-augmented generation can streamline technical troubleshooting and documentation. I prefer robust, locally controlled systems that solve real problems without unnecessary complexity.
           </p>
         </div>
         <div className="mt-8 md:mt-0 flex justify-center md:justify-end">
           <Image
-            src="/images/profile.jpg"
+            src={profilePic}
             alt="Profile photo"
             width={256}
             height={256}
