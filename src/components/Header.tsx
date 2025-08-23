@@ -57,7 +57,7 @@ export default function Header() {
               onClick={() => handleNavClick("#home")}
               className="text-xl font-bold text-foreground hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
             >
-              C
+              Cristian
             </button>
           </div>
 

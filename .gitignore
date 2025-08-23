@@ -65,3 +65,4 @@ MANIFEST
 
 # backend
 backend/
+CADDY_SETUP.md

@@ -53,7 +53,8 @@ src/
     └── utils.ts             # Utility functions (cn, etc.)
 
 public/
-└── CV.pdf                   # Downloadable CV (placeholder)
+├── images/profile.jpg       # Profile image used in About
+└── CV.pdf                   # Downloadable CV
 ```
 
 ## 🎨 Design System
@@ -75,53 +76,14 @@ public/
 - **Border Radius**: 20px for chat card, 16px elsewhere
 - **Breakpoints**: 360px, 768px, 1280px
 
-## 📝 Content Editing Guide
+## ✏️ Content
 
-### Hero Section (`src/components/Hero.tsx`)
-```tsx
-// Update main headline
-<h1>Cristian — Python + RAG for Debugging</h1>
-
-// Update description
-<p>Building intelligent systems that understand and debug...</p>
-
-// Update skill chips
-{["Python", "FastAPI", "RAG", "FAISS", "LangChain", "GCP"].map...}
-```
-
-### About Section (`src/components/About.tsx`)
-```tsx
-// Update both paragraphs (keep ≤120 words total)
-<p>I specialize in building RAG systems...</p>
-<p>Currently working on automating FOTA...</p>
-```
-
-### Skills Section (`src/components/Skills.tsx`)
-```tsx
-// Update skills array
-const skills = ["Python", "FastAPI", "RAG Systems", ...];
-```
-
-### Contact Information (`src/components/Contact.tsx`)
-```tsx
-// Update email
-const email = "cristian@example.com";
-
-// Update social links
-href="https://linkedin.com/in/cristian"
-href="https://github.com/cristian"
-```
-
-### RAG Demo Card (`src/components/ExpandableChatCard.tsx`)
-```tsx
-// Update collapsed content
-<h3>RAG for FOTA logs</h3>
-<p>An intelligent chat interface...</p>
-
-// Update expanded content
-<h3>Interactive RAG Demo</h3>
-<p>This demo will showcase...</p>
-```
+- `src/components/Hero.tsx`: Headline, short summary, and skill chips.
+- `src/components/About.tsx`: About copy; optional profile image at `/images/profile.jpg`.
+- `src/components/Header.tsx`: Navbar label (logo text) and links.
+- `src/components/Skills.tsx`: Skills array displayed as chips.
+- `src/components/Contact.tsx`: Email and social links.
+- `public/CV.pdf`: CV file linked in header/footer.
 
 ## 🛠️ Technology Stack
 

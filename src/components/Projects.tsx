@@ -1,6 +1,26 @@
+"use client";
+
 import { ExternalLink } from "lucide-react";
+import { useCallback } from "react";
 
 export default function Projects() {
+  const handleTryLiveDemo = useCallback((e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Keep current behavior (navigate to #home), but control scroll + expand
+    e.preventDefault();
+    // Update the hash so the URL reflects navigation
+    if (window.location.hash !== "#home") {
+      history.replaceState(null, "", "#home");
+    }
+    // Smooth scroll to the hero section
+    const el = document.getElementById("home");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    // Nudge the demo to expand shortly after scroll starts
+    window.setTimeout(() => {
+      window.dispatchEvent(new Event("expand-chat-card"));
+    }, 120);
+  }, []);
   return (
     <div className="container mx-auto px-4">
       <h2 className="text-3xl font-bold mb-12 text-center">Featured Project</h2>
@@ -46,7 +66,8 @@ export default function Projects() {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a 
-              href="#home" 
+              href="#home"
+              onClick={handleTryLiveDemo}
               className="bg-accent text-background px-6 py-3 rounded-lg font-medium hover:bg-accent/90 transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               Try Live Demo

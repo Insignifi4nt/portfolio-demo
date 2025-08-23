@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useId } from "react";
+import { useState, useId, useEffect } from "react";
 import { ChevronDown, ChevronUp, MessageSquare, Send, AlertCircle, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { sendChatMessage, APIError, RateLimitError } from "@/lib/api";
@@ -26,6 +26,13 @@ export default function ExpandableChatCard() {
   const toggleExpanded = () => {
     setIsExpanded(!isExpanded);
   };
+
+  // Listen for a global request to expand from elsewhere in the page
+  useEffect(() => {
+    const handleExpandRequest = () => setIsExpanded(true);
+    window.addEventListener("expand-chat-card", handleExpandRequest);
+    return () => window.removeEventListener("expand-chat-card", handleExpandRequest);
+  }, []);
 
   const handleSendMessage = async () => {
     if (!inputMessage.trim() || isLoading) return;

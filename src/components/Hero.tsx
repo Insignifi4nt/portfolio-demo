@@ -8,11 +8,10 @@ export default function Hero() {
           {/* Left Column - Text Content */}
           <div className="order-2 lg:order-1">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-              Cristian — Systems Engineer & AI Student
+              Cristian — Systems Engineer • Applied AI
             </h1>
             <p className="text-lg text-muted mb-8 leading-relaxed">
-              Engineering student who adapts quickly across technical domains. Currently building RAG systems 
-              for intelligent debugging workflows, bridging AI with practical troubleshooting.
+              I build reliable, end-to-end AI tools for troubleshooting and automation, with RAG, Python, and practical engineering.
             </p>
             
             {/* Skill chips */}
